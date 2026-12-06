@@ -1,6 +1,6 @@
 /* ==========================================================================
    Undangan Pernikahan Digital — Sahrul & Deti
-   Interaksi: nama tamu, musik, countdown, animasi scroll, galeri,
+   Interaksi: nama tamu, musik, countdown, animasi scroll,
    RSVP, amplop digital, kelopak bunga jatuh.
    ========================================================================== */
 
@@ -278,55 +278,7 @@ function initDock() {
 }
 
 /* --------------------------------------------------------------------------
-   7. Galeri: lightbox sederhana
-   -------------------------------------------------------------------------- */
-function initGallery() {
-  const items = $$("#masonry .g-item img");
-  const box = $("#lightbox");
-  const img = $("#lb-img");
-  const cap = $("#lb-cap");
-  if (items.length === 0 || !box) return;
-
-  let idx = 0;
-
-  function show(i) {
-    idx = (i + items.length) % items.length;
-    const src = items[idx].currentSrc || items[idx].src;
-    img.src = src;
-    img.alt = items[idx].alt || "";
-    cap.textContent = items[idx].alt || "";
-    box.classList.add("open");
-    document.body.style.overflow = "hidden";
-  }
-  function close() {
-    box.classList.remove("open");
-    document.body.style.overflow = "";
-  }
-
-  items.forEach((el, i) => {
-    el.parentElement.addEventListener("click", () => show(i));
-    el.parentElement.setAttribute("tabindex", "0");
-    el.parentElement.setAttribute("role", "button");
-    el.parentElement.setAttribute("aria-label", "Perbesar foto: " + (el.alt || "galeri"));
-    el.parentElement.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(i); }
-    });
-  });
-
-  $("#lb-close")?.addEventListener("click", close);
-  $("#lb-prev")?.addEventListener("click", () => show(idx - 1));
-  $("#lb-next")?.addEventListener("click", () => show(idx + 1));
-  box.addEventListener("click", (e) => { if (e.target === box) close(); });
-  document.addEventListener("keydown", (e) => {
-    if (!box.classList.contains("open")) return;
-    if (e.key === "Escape") close();
-    if (e.key === "ArrowLeft") show(idx - 1);
-    if (e.key === "ArrowRight") show(idx + 1);
-  });
-}
-
-/* --------------------------------------------------------------------------
-   8. Amplop digital: render kartu dari CONFIG + tombol salin
+   7. Amplop digital: render kartu dari CONFIG + tombol salin
    -------------------------------------------------------------------------- */
 function giftCardHTML({ brand, type, number, holder }, icon) {
   return `
@@ -443,7 +395,7 @@ function initGift() {
 }
 
 /* --------------------------------------------------------------------------
-   8b. Zoom QRIS: overlay tersendiri (tidak mengganggu lightbox galeri)
+   8. Zoom QRIS: overlay QRIS diperbesar
    -------------------------------------------------------------------------- */
 function initQrisZoom(qris) {
   const box = $("#qris-zoom");
@@ -704,7 +656,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initCountdown();
   initReveal();
   initDock();
-  initGallery();
   initGift();
   initRSVP();
   initPetals();

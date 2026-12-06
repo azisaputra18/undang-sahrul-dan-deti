@@ -619,98 +619,6 @@ section { scroll-margin-top: 16px; }
 .sec--events .btn-ghost { margin-top: 18px; }
 
 /* ==========================================================================
-   GALERI
-   ========================================================================== */
-.masonry { columns: 2; column-gap: 14px; }
-.g-item {
-  break-inside: avoid;
-  margin-bottom: 14px;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid rgba(201, 162, 75, 0.35);
-  box-shadow: 0 18px 36px -20px rgba(93, 58, 65, 0.35);
-  cursor: zoom-in;
-  position: relative;
-  background: var(--rose-100);
-}
-.g-item img {
-  width: 100%;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s ease;
-}
-.g-item:hover img { transform: scale(1.05); }
-.g-item::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 62%, rgba(93, 58, 65, 0.35));
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-}
-.g-item:hover::after { opacity: 1; }
-
-@media (min-width: 760px) {
-  .masonry { columns: 3; column-gap: 18px; }
-  .g-item { margin-bottom: 18px; border-radius: 22px; }
-}
-
-/* Lightbox */
-.lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 400;
-  background: rgba(43, 21, 27, 0.93);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  display: grid;
-  place-items: center;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.35s ease;
-}
-.lightbox.open { opacity: 1; pointer-events: auto; }
-.lb-img {
-  max-width: 86vw;
-  max-height: 74vh;
-  border-radius: 14px;
-  border: 1px solid rgba(233, 211, 163, 0.5);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
-  transform: scale(0.96);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.lightbox.open .lb-img { transform: scale(1); }
-.lb-cap {
-  position: absolute;
-  bottom: 26px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(86vw, 520px);
-  text-align: center;
-  color: var(--gold-300);
-  font-size: 0.8rem;
-  font-style: italic;
-}
-.lb-btn {
-  position: absolute;
-  width: 46px; height: 46px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: var(--gold-300);
-  background: rgba(255, 250, 246, 0.1);
-  border: 1px solid rgba(233, 211, 163, 0.4);
-  font-size: 1.5rem;
-  line-height: 1;
-  transition: background 0.3s ease, transform 0.3s ease;
-}
-.lb-btn:hover { background: rgba(255, 250, 246, 0.22); transform: scale(1.06); }
-.lb-close { top: 18px; right: 18px; }
-.lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
-.lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
-.lb-prev:hover { transform: translateY(-50%) scale(1.06); }
-.lb-next:hover { transform: translateY(-50%) scale(1.06); }
-
-/* ==========================================================================
    RSVP & UCAPAN
    ========================================================================== */
 .rsvp-form { padding: 28px 22px; }
@@ -981,7 +889,7 @@ section { scroll-margin-top: 16px; }
   .qris-note { font-size: 0.86rem; }
 }
 
-/* Zoom QRIS — overlay independen dari lightbox galeri */
+/* Zoom QRIS - overlay QRIS diperbesar */
 .qris-zoom {
   position: fixed;
   inset: 0;

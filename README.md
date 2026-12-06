@@ -60,7 +60,6 @@ di-online-kan **gratis** lewat Vercel — tanpa perlu mengerti coding sama sekal
 | ⏳ **Hitung mundur** | Penghitung hari/jam/menit/detik menuju hari pernikahan, berjalan langsung |
 | 🌸 **Animasi halus** | Setiap bagian muncul perlahan saat digulir + kelopak bunga berjatuhan |
 | 🗺️ **Lokasi & peta** | Alamat lengkap, peta Google Maps tersemat, tombol *Buka Google Maps*, dan tombol simpan ke Google Calendar |
-| 🖼️ **Galeri foto** | Tata letak masonry mewah; foto bisa diperbesar (lightbox) dengan geser kiri/kanan |
 | 📝 **RSVP & ucapan** | Tamu mengisi kehadiran dan doa; ucapan langsung tampil di halaman |
 | 💳 **Amplop digital** | Kartu QRIS (bisa diperbesar untuk dipindai), rekening bank / e-wallet / alamat kirim kado dengan tombol **salin nomor** |
 | 📱 **Menu navigasi** | Dock melayang di bawah layar untuk lompat antar-bagian |
@@ -73,9 +72,9 @@ Berikut tampilan asli website (diuji di layar HP 390×844):
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/01-cover.png" width="220" alt="Sampul undangan"> | <img src="docs/screenshots/02-hitung-mundur.png" width="220" alt="Hitung mundur"> | <img src="docs/screenshots/03-mempelai.png" width="220" alt="Profil mempelai"> |
 
-| Detail acara | Galeri | Amplop digital |
-|:---:|:---:|:---:|
-| <img src="docs/screenshots/04-acara.png" width="220" alt="Detail acara"> | <img src="docs/screenshots/05-galeri.png" width="220" alt="Galeri"> | <img src="docs/screenshots/07-amplop.png" width="220" alt="Amplop digital"> |
+| Detail acara | Amplop digital |
+|:---:|:---:|
+| <img src="docs/screenshots/04-acara.png" width="220" alt="Detail acara"> | <img src="docs/screenshots/07-amplop.png" width="220" alt="Amplop digital"> |
 
 > Semua tangkapan layar ada di folder [`docs/screenshots/`](docs/screenshots/).
 
@@ -123,12 +122,12 @@ Buka file terkait dengan editor teks apa pun (Notepad pun bisa, tapi disarankan
 
 | Yang Ingin Diubah | File | Petunjuk |
 |---|---|---|
-| 🖼️ **Foto QRIS** | `img/qris.jpeg` | Ganti file ini dengan poster QRIS Anda (nama file & lokasi sama), lalu sesuaikan `CONFIG.qris.holder` di `script.js` |
+| 🖼️ **Foto QRIS** | `img/qris.png` | Ganti file ini dengan poster QRIS Anda (nama file & lokasi sama), lalu sesuaikan `CONFIG.qris.holder` di `script.js` |
 | 🔢 **Nomor rekening & e-wallet** | `script.js` | Bagian `CONFIG` paling atas — ganti angka contoh `1234567890` & `0812-xxxx-xxxx` |
 | 🏠 **Alamat kirim kado** | `script.js` | Bagian `CONFIG.giftAddress` |
 | 🕐 **Jam akad & resepsi** | `index.html` | Cari `Pukul 08.00` lalu ubah |
 | 📝 **Nama & biodata mempelai** | `index.html` | Cari nama `Dian` / `Iqbal` |
-| 🖼️ **Foto & galeri** | `index.html` | Ganti alamat `https://i.pinimg.com/...` dengan URL foto Anda (harus online, mis. di [Imgur](https://imgur.com) atau GitHub) |
+| 🖼️ **Foto sampul & mempelai** | folder `img/` | Ganti `foto utama.png`, `Pengantin Pria.png`, `Pengantin wanita.png` dengan foto Anda (nama file & lokasi sama), atau ubah `src` di `index.html` |
 | 🎵 **Lagu** | `script.js` | `CONFIG.youtubeVideoId` — isi kode 11 karakter dari link YouTube (contoh: `youtube.com/watch?v=`**`In8kDy_WU4s`**) |
 | 🎨 **Warna tema** | `style.css` | Bagian `:root` paling atas (`--rose-500`, `--gold-500`, dst.) |
 
@@ -199,13 +198,6 @@ Pastikan volume HP menyala dan tidak dalam mode senyap. Di iPhone, musik mulai s
 
 Periksa penulisan link — harus ada <code>?to=Nama</code> di belakang alamat, contoh:
 <code>?to=Budi%20Santoso</code>. Tanpa itu, sampul menampilkan "Tamu Undangan".
-</details>
-
-<details>
-<summary><b> Foto galeri bisa diganti punya sendiri?</b></summary>
-
-Bisa. Ganti alamat gambar di <code>index.html</code> bagian galeri dengan URL foto Anda yang sudah
-online. Foto lokal harus diunggah dulu (mis. ke repo GitHub ini lalu panggil path-nya).
 </details>
 
 <details>
