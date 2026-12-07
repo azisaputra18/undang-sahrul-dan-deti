@@ -197,15 +197,12 @@ function initMusic() {
     }
   });
 
-  // Coba putar otomatis saat halaman dibuka; jika diblokir browser,
-  // langsung putar pada sentuhan/klik pertama pengguna.
-  playMusic().then((ok) => {
-    if (!ok) {
-      unlockEvents.forEach((evt) =>
-        document.addEventListener(evt, onFirstInteract, { passive: true })
-      );
-    }
-  });
+  // Musik sengaja tidak dimuat di awal (file MP3 besar). Ia baru diunduh dan diputar
+  // setelah interaksi pertama pengguna — hemat kuota, dan tombol "Buka Undangan"
+  // sudah memicu playMusic() secara langsung.
+  unlockEvents.forEach((evt) =>
+    document.addEventListener(evt, onFirstInteract, { passive: true })
+  );
 }
 
 /* --------------------------------------------------------------------------
