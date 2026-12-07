@@ -146,7 +146,8 @@ Keterangan ringkas:
 ## 🎵 Tentang Musik Latar
 
 Musik diputar dari **file MP3 lokal** (`music/Musik.mp3`) memakai elemen `<audio>` — tidak perlu
-internet tambahan dan tidak bergantung pada YouTube.
+internet tambahan dan tidak bergantung pada YouTube. File musik sengaja **baru diunduh saat tamu
+menekan tombol "Buka Undangan"**, sehingga halaman tetap ringan saat pertama dibuka.
 
 Catatan kecil: sebagian HP (terutama iPhone) membatasi bunyi otomatis — karena itu musik sengaja
 dimulai tepat saat tamu **menekan tombol "Buka Undangan"** (tindakan menekan tombol dianggap
