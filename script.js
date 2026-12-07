@@ -13,21 +13,30 @@ const CONFIG = {
   // Nomor rekening & e-wallet (SAAT INI MASIH CONTOH — ganti dengan yang asli!)
   bankAccounts: [
     { brand: "Bank BRI", type: "Transfer Bank", number: "444601017716505", holder: "Sahrul Gunawan" },
+    { brand: "SeaBank", type: "Transfer Bank", number: "901274754095", holder: "Deti Srifatimah" },
   ],
   ewallets: [
     { brand: "GoPay", type: "E-Wallet", number: "082117092499", holder: "Sahrul Gunawan" },
+    { brand: "GoPay", type: "E-Wallet", number: "082116897358", holder: "Deti Srifatimah" },
   ],
   // QRIS — poster QR statis untuk memudahkan tamu memberi tanda kasih
-  qris: {
-    holder: "Sahrul Gunawan",
-    image: "img/qris.png",
-    note: "Pindai QR ini dengan aplikasi e-wallet atau m-banking Anda, lalu tentukan nominal tanda kasih.",
-  },
+  qris: [
+    {
+      holder: "Sahrul Gunawan",
+      image: "img/Qris Sahrul.png",
+      note: "Pindai QR ini dengan aplikasi e-wallet atau m-banking Anda, lalu tentukan nominal tanda kasih.",
+    },
+    {
+      holder: "Deti Srifatimah",
+      image: "img/Qris Deti.png",
+      note: "Pindai QR ini dengan aplikasi e-wallet atau m-banking Anda, lalu tentukan nominal tanda kasih.",
+    },
+  ],
   // Alamat pengiriman kado fisik
   giftAddress: {
     receiver: "Deti Srifatimah",
     phone: "082117092499",
-    address: "Kp.Cijambu Desa Cikawung Kec.Pancatengah Kab.Tasikmalaya Jawa Barat RT20 RW05 Kab.Tasikmalaya Jawa Barat 46194",
+    address: "Kp. Cijambu, Desa Cikawung, Kec. Pancatengah, Kab. Tasikmalaya, Jawa Barat, RT 20/RW 05, 46194",
   },
   // OPSIONAL: URL Web App Google Apps Script untuk mencatat RSVP ke Google Sheets.
   // Biarkan kosong ("") untuk menyimpan ucapan hanya di perangkat tamu (localStorage).
@@ -152,7 +161,7 @@ function initMusic() {
   audio = $("#bg-music");
   if (!audio) return;
 
-  if (CONFIG.musicSrc && !audio.getAttribute("src")) {
+  if (CONFIG.musicSrc && audio.getAttribute("src") !== CONFIG.musicSrc) {
     audio.src = CONFIG.musicSrc;
   }
   audio.volume = 0.8;
@@ -296,7 +305,54 @@ function giftCardHTML({ brand, type, number, holder }, icon) {
     </article>`;
 }
 
-function qrisCardHTML({ holder, image, note }) {
+function qrisFilename(holder) {
+  const slug = String(holder || "QRIS").trim().replace(/\s+/g, "-").replace(/[^A-Za-z0-9_-]/g, "");
+  return `QRIS-${slug || "Undangan"}.png`;
+}
+
+function triggerBlobDownload(blob, filename) {
+  const blobUrl = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = blobUrl;
+  a.download = filename;
+  a.style.display = "none";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+}
+
+async function downloadQris(imageSrc, filename, imgEl) {
+  if (!imageSrc) return;
+  try {
+    const res = await fetch(encodeURI(imageSrc));
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const blob = await res.blob();
+    triggerBlobDownload(blob, filename);
+    toast("QRIS berhasil diunduh ✓");
+    return;
+  } catch { /* lanjut ke fallback canvas */ }
+
+  if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
+    try {
+      const canvas = document.createElement("canvas");
+      canvas.width = imgEl.naturalWidth;
+      canvas.height = imgEl.naturalHeight;
+      canvas.getContext("2d")?.drawImage(imgEl, 0, 0);
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+      if (blob) {
+        triggerBlobDownload(blob, filename);
+        toast("QRIS berhasil diunduh ✓");
+        return;
+      }
+    } catch { /* diblokir taint canvas pada file:// */ }
+  }
+
+  toast("Buka lewat server (http/https) agar unduhan otomatis berfungsi.");
+}
+
+function qrisCardHTML({ holder, image, note }, idx = 0) {
+  const panelId = `qris-panel-${idx}`;
   return `
     <article class="gift-card card gift-card--qris">
       <div class="gift-head">
@@ -309,7 +365,7 @@ function qrisCardHTML({ holder, image, note }) {
           <span class="qris-rule" aria-hidden="true"></span>
           <p class="qris-note">${escapeHTML(note)}</p>
           <button class="gift-copy qris-toggle" type="button" data-qris-toggle
-            aria-expanded="false" aria-controls="qris-panel">
+            aria-expanded="false" aria-controls="${panelId}">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <rect x="3.5" y="3.5" width="7" height="7" rx="1.2" />
               <rect x="13.5" y="3.5" width="7" height="7" rx="1.2" />
@@ -319,8 +375,8 @@ function qrisCardHTML({ holder, image, note }) {
             <span>Tampilkan QRIS</span>
           </button>
         </div>
-        <div class="qris-panel" id="qris-panel" hidden>
-          <button class="qris-frame" type="button" data-qris-open
+        <div class="qris-panel" id="${panelId}" hidden>
+          <button class="qris-frame" type="button" data-qris-open="${idx}"
             aria-label="Perbesar QRIS atas nama ${escapeHTML(holder)}">
             <img class="qris-img" src="${escapeHTML(image)}"
               alt="QRIS atas nama ${escapeHTML(holder)} untuk memberi tanda kasih"
@@ -329,6 +385,13 @@ function qrisCardHTML({ holder, image, note }) {
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>
               Perbesar QR
             </span>
+          </button>
+          <button class="gift-copy qris-download" type="button" data-qris-download="${idx}">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 4v11m0 0-4-4m4 4 4-4" />
+              <path d="M4 17v1.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V17" />
+            </svg>
+            <span>Download QRIS</span>
           </button>
         </div>
       </div>
@@ -350,22 +413,24 @@ function initGift() {
       .map((acc) => giftCardHTML(acc))
       .join("");
   }
+  const qrisList = (Array.isArray(CONFIG.qris) ? CONFIG.qris : (CONFIG.qris ? [CONFIG.qris] : []))
+    .filter((q) => q && q.image);
   if (qrisWrap) {
-    const q = CONFIG.qris;
-    qrisWrap.innerHTML = q && q.image ? qrisCardHTML(q) : "";
-    const toggleBtn = $("[data-qris-toggle]", qrisWrap);
-    const panel = $("#qris-panel", qrisWrap);
-    const card = $(".gift-card--qris", qrisWrap);
-    if (toggleBtn && panel) {
-      toggleBtn.addEventListener("click", () => {
-        const willShow = panel.hidden;
-        panel.hidden = !willShow;
-        card?.classList.toggle("is-revealed", willShow);
-        toggleBtn.setAttribute("aria-expanded", String(willShow));
-        const label = $("span", toggleBtn);
-        if (label) label.textContent = willShow ? "Sembunyikan QRIS" : "Tampilkan QRIS";
-      });
-    }
+    qrisWrap.innerHTML = qrisList.map((q, idx) => qrisCardHTML(q, idx)).join("");
+    $$(".gift-card--qris", qrisWrap).forEach((card) => {
+      const toggleBtn = $("[data-qris-toggle]", card);
+      const panel = $(".qris-panel", card);
+      if (toggleBtn && panel) {
+        toggleBtn.addEventListener("click", () => {
+          const willShow = panel.hidden;
+          panel.hidden = !willShow;
+          card.classList.toggle("is-revealed", willShow);
+          toggleBtn.setAttribute("aria-expanded", String(willShow));
+          const label = $("span", toggleBtn);
+          if (label) label.textContent = willShow ? "Sembunyikan QRIS" : "Tampilkan QRIS";
+        });
+      }
+    });
   }
   if (addrWrap) {
     const a = CONFIG.giftAddress;
@@ -385,40 +450,60 @@ function initGift() {
   }
 
   document.addEventListener("click", async (e) => {
+    const dl = e.target.closest("[data-qris-download]");
+    if (dl) {
+      const idx = parseInt(dl.dataset.qrisDownload || "0", 10);
+      const qris = qrisList[idx] || qrisList[0];
+      const imgEl = dl.closest(".qris-panel")?.querySelector(".qris-img");
+      if (qris) await downloadQris(qris.image, qrisFilename(qris.holder), imgEl);
+      return;
+    }
     const btn = e.target.closest("[data-copy]");
     if (!btn) return;
     const ok = await copyText(btn.dataset.copy);
     toast(ok ? "Berhasil disalin ✓" : "Gagal menyalin, silakan salin manual.");
   });
 
-  initQrisZoom(CONFIG.qris || null);
+  initQrisZoom(qrisList);
 }
 
 /* --------------------------------------------------------------------------
    8. Zoom QRIS: overlay QRIS diperbesar
    -------------------------------------------------------------------------- */
-function initQrisZoom(qris) {
+function initQrisZoom(qrisInput) {
   const box = $("#qris-zoom");
-  if (!box || !qris || !qris.image) return;
+  const list = (Array.isArray(qrisInput) ? qrisInput : (qrisInput ? [qrisInput] : []))
+    .filter((q) => q && q.image);
+  if (!box || list.length === 0) return;
 
   const img = $("#qris-zoom-img");
   const cap = $("#qris-zoom-cap");
+  const dlBtn = $("#qris-zoom-dl");
   const closeBtn = $("#qris-zoom-close");
 
-  if (img) {
-    img.src = qris.image;
-    img.alt = "QRIS atas nama " + qris.holder + " — pindai dengan kamera atau aplikasi pembayaran";
-  }
-  if (cap) cap.textContent = "QRIS \u00b7 a.n. " + qris.holder;
-
   let trigger = null;
+  let activeQris = list[0];
 
   function open(from) {
+    const idx = parseInt(from?.dataset?.qrisOpen || "0", 10);
+    activeQris = list[idx] || list[0];
+    if (img) {
+      img.src = activeQris.image;
+      img.alt = "QRIS atas nama " + activeQris.holder + " — pindai dengan kamera atau aplikasi pembayaran";
+    }
+    if (cap) cap.textContent = "QRIS \u00b7 a.n. " + activeQris.holder;
+
     trigger = from || null;
     box.classList.add("is-open");
     box.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     if (closeBtn) closeBtn.focus({ preventScroll: true });
+  }
+
+  if (dlBtn) {
+    dlBtn.addEventListener("click", () => {
+      if (activeQris) downloadQris(activeQris.image, qrisFilename(activeQris.holder), img);
+    });
   }
 
   function close() {
@@ -439,7 +524,15 @@ function initQrisZoom(qris) {
   document.addEventListener("keydown", (e) => {
     if (!box.classList.contains("is-open")) return;
     if (e.key === "Escape") { e.preventDefault(); close(); return; }
-    if (e.key === "Tab" && closeBtn) { e.preventDefault(); closeBtn.focus({ preventScroll: true }); }
+    if (e.key === "Tab" && closeBtn) {
+      if (dlBtn && document.activeElement === closeBtn && !e.shiftKey) {
+        e.preventDefault(); dlBtn.focus({ preventScroll: true });
+      } else if (dlBtn && document.activeElement === dlBtn && e.shiftKey) {
+        e.preventDefault(); closeBtn.focus({ preventScroll: true });
+      } else if (document.activeElement !== closeBtn && document.activeElement !== dlBtn) {
+        e.preventDefault(); closeBtn.focus({ preventScroll: true });
+      }
+    }
   });
 }
 

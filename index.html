@@ -9,12 +9,23 @@
     content="Undangan pernikahan digital Sahrul Gunawan & Deti Srifatimah — Kamis, 24 Desember 2026. Merupakan kehormatan bagi kami apabila Anda berkenan hadir." />
   <meta name="theme-color" content="#9c5f66" />
 
-  <!-- Open Graph -->
+  <!-- Open Graph (URL absolut diperlukan agar pratinjau link WhatsApp/Facebook muncul) -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Wedding of Sahrul &amp; Deti" />
+  <meta property="og:url" content="https://undang-sahrul-dan-deti.vercel.app/" />
   <meta property="og:title" content="The Wedding of Sahrul &amp; Deti" />
   <meta property="og:description"
     content="Kamis, 24 Desember 2026 — Merupakan kehormatan bagi kami apabila Anda berkenan hadir dan memberikan doa restu." />
-  <meta property="og:image" content="img/foto%20utama.png" />
+  <meta property="og:image" content="https://undang-sahrul-dan-deti.vercel.app/img/og-cover.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="900" />
+  <meta property="og:image:height" content="1045" />
+  <meta property="og:image:alt" content="Sahrul dan Deti" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Wedding of Sahrul &amp; Deti" />
+  <meta name="twitter:description"
+    content="Kamis, 24 Desember 2026 — Merupakan kehormatan bagi kami apabila Anda berkenan hadir dan memberikan doa restu." />
+  <meta name="twitter:image" content="https://undang-sahrul-dan-deti.vercel.app/img/og-cover.jpg" />
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
@@ -64,13 +75,13 @@
       <div class="cover__vendor anim a6">
         <span>Vendor: <strong>Azi Saputra</strong></span>
         <a href="https://www.instagram.com/azisaputra18_/" target="_blank" rel="noopener noreferrer"
-          aria-label="Instagram Azi Saputra (@Azisaputra18_)">
+          aria-label="Instagram Azi Saputra (@azisaputra18_)">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3" y="3" width="18" height="18" rx="5" />
             <circle cx="12" cy="12" r="4" />
             <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
           </svg>
-          <span>@Azisaputra18_</span>
+          <span>@azisaputra18_</span>
         </a>
       </div>
     </div>
@@ -201,7 +212,6 @@
           </p>
           <div class="songket" aria-hidden="true"></div>
           <p class="e-venue">Rumah Mempelai Wanita</p>
-          <!-- <p class="e-addr">Tuah Madani, Kota Pekanbaru, Riau<br />Plus Code: F9M2+C8 Simpang Baru</p> -->
         </article>
 
         <article class="e-card" data-reveal data-delay="100">
@@ -224,26 +234,44 @@
           </p>
           <div class="songket" aria-hidden="true"></div>
           <p class="e-venue">Rumah Mempelai Wanita</p>
-          <!-- <p class="e-addr">Tuah Madani, Kota Pekanbaru, Riau<br />Plus Code: F9M2+C8 Simpang Baru</p> -->
         </article>
 
-        <a class="btn-gold btn-block" data-reveal target="_blank" rel="noopener"
-          href="https://www.google.com/maps/place/Kedai+Harian+Bang+Zali/@0.4835204,101.3506971,56m/data=!3m1!1e3!4m6!3m5!1s0x31d5a9d1656c3223:0xab29da710b18cf47!8m2!3d0.4835685!4d101.3507545!16s%2Fg%2F11kmnsnh90?entry=ttu&amp;g_ep=EgoyMDI2MDkwMi4wIKXMDSoASAFQAw%3D%3D">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" />
-            <circle cx="12" cy="10" r="2.6" />
-          </svg>
-          <span>Buka Google Maps</span>
-        </a>
+        <article class="map-card card" data-reveal data-delay="100">
+          <div class="map-head">
+            <span class="e-icon map-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" />
+                <circle cx="12" cy="10" r="2.6" />
+              </svg>
+            </span>
+            <p class="map-eyebrow">Lokasi Acara</p>
+            <h3 class="map-title">Peta Lokasi</h3>
+            <p class="map-venue">Rumah Mempelai Wanita</p>
+            <p class="map-coords">7&deg;40&prime;24.7&Prime;S &middot; 108&deg;17&prime;50.6&Prime;E</p>
+            <div class="songket" aria-hidden="true"></div>
+          </div>
 
-        <div class="map-wrap" data-reveal data-delay="100">
-          <iframe title="Peta lokasi acara — Kelurahan Air Putih, Tuah Madani, Pekanbaru"
-            src="https://maps.google.com/maps?q=0.4835204,101.3506971&z=17&output=embed" loading="lazy" allowfullscreen
-            referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div>
+          <div class="map-wrap">
+            <div class="map-frame">
+              <iframe title="Peta lokasi acara — Rumah Mempelai Wanita"
+                src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3820.227105516602!2d108.29481597500371!3d-7.6735259923432295!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zN8KwNDAnMjQuNyJTIDEwOMKwMTcnNTAuNiJF!5e1!3m2!1sen!2sid!4v1796653479512!5m2!1sen!2sid"
+                style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+          </div>
+
+          <a class="btn-gold btn-block map-cta" target="_blank" rel="noopener"
+            href="https://www.google.com/maps?q=-7.673528,108.297389">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" />
+              <circle cx="12" cy="10" r="2.6" />
+            </svg>
+            <span>Buka Google Maps</span>
+          </a>
+        </article>
 
         <a class="btn-ghost btn-block" data-reveal target="_blank" rel="noopener"
-          href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Pernikahan%20Sahrul%20%26%20Deti&amp;dates=20261224T010000Z/20261224T070000Z&amp;location=Kelurahan%20Air%20Putih%2C%20Tuah%20Madani%2C%20Kota%20Pekanbaru%2C%20Riau&amp;details=Akad%20Nikah%2008.00%20WIB%20%E2%80%94%20Resepsi%2011.00%20WIB">
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Pernikahan%20Sahrul%20%26%20Deti&amp;dates=20261224T010000Z/20261224T070000Z&amp;location=Rumah%20Mempelai%20Wanita%20(-7.673528%2C%20108.297389)&amp;details=Akad%20Nikah%2008.00%20WIB%20%E2%80%94%20Resepsi%2011.00%20WIB">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="4" y="5.5" width="16" height="15" rx="2.5" />
             <path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4" />
@@ -324,7 +352,7 @@
 
         <div class="gift-qris" id="gift-qris" data-reveal></div>
 
-        <div class="gift-grid" id="gift-cards" data-reveal></div><br>
+        <div class="gift-grid" id="gift-cards" data-reveal></div>
         <div class="gift-grid" id="gift-address" data-reveal data-delay="100"></div>
       </div>
     </section>
@@ -349,13 +377,13 @@
         <p class="footer-vendor" data-reveal data-delay="300">
           Created by <strong>Azi Saputra</strong> &middot;
           <a href="https://www.instagram.com/azisaputra18_/" target="_blank" rel="noopener noreferrer"
-            aria-label="Instagram Azi Saputra (@Azisaputra18_)">
+            aria-label="Instagram Azi Saputra (@azisaputra18_)">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <rect x="3" y="3" width="18" height="18" rx="5" />
               <circle cx="12" cy="12" r="4" />
               <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
             </svg>
-            <span>@Azisaputra18_</span>
+            <span>@azisaputra18_</span>
           </a>
         </p>
       </div>
@@ -409,8 +437,15 @@
     aria-hidden="true">
     <button class="qris-zoom-close" id="qris-zoom-close" type="button" aria-label="Tutup">&times;</button>
     <div class="qris-zoom-inner">
-      <img class="qris-zoom-img" id="qris-zoom-img" src="" alt="" />
+      <img class="qris-zoom-img" id="qris-zoom-img" alt="" />
       <p class="qris-zoom-cap" id="qris-zoom-cap"></p>
+      <button class="qris-zoom-dl" id="qris-zoom-dl" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 4v11m0 0-4-4m4 4 4-4" />
+          <path d="M4 17v1.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V17" />
+        </svg>
+        <span>Download QRIS</span>
+      </button>
     </div>
   </div>
 

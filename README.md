@@ -1,10 +1,10 @@
 <div align="center">
 
-# 💍 The Wedding of **Dian & Iqbal**
+# 💍 The Wedding of **Sahrul & Deti**
 
-**Undangan Pernikahan Digital** — Ahad, 10 Januari 2027 • Pekanbaru, Riau
+**Undangan Pernikahan Digital** — Kamis, 24 Desember 2026 • Tasikmalaya, Jawa Barat
 
-Desain mewah bertema *dusty rose* & emas dengan sentuhan estetik Islami, Jawa, dan Minang.
+Desain mewah bertema *dusty rose* & emas dengan sentuhan estetik Islami dan ornamen Jawa.
 
 <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5">
 <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3">
@@ -12,7 +12,7 @@ Desain mewah bertema *dusty rose* & emas dengan sentuhan estetik Islami, Jawa, d
 <img src="https://img.shields.io/badge/Vercel-Siap%20Deploy-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel">
 <img src="https://img.shields.io/badge/Mobile--First-Responsif-9c5f66?style=flat-square" alt="Responsive">
 
-**[✨ Lihat Pratinjau](#-pratinjau-tampilan)** • **[🚀 Cara Online-kan](#-cara-menampilkan-website-online)** • **[✏️ Cara Mengubah Data](#%EF%B8%8F-cara-mengubah-data-undangan)**
+**[🌐 Undangan Online](https://undang-sahrul-dan-deti.vercel.app/)** • **[🚀 Cara Online-kan](#-cara-menampilkan-website-online)** • **[✏️ Cara Mengubah Data](#%EF%B8%8F-cara-mengubah-data-undangan)**
 
 </div>
 
@@ -22,15 +22,14 @@ Desain mewah bertema *dusty rose* & emas dengan sentuhan estetik Islami, Jawa, d
 
 1. [Tentang Proyek Ini](#-tentang-proyek-ini)
 2. [Fitur Utama](#-fitur-utama)
-3. [Pratinjau Tampilan](#-pratinjau-tampilan)
-4. [Struktur Proyek](#-struktur-proyek)
-5. [Cara Menampilkan Website Online](#-cara-menampilkan-website-online)
-6. [Cara Mengubah Data Undangan](#%EF%B8%8F-cara-mengubah-data-undangan)
-7. [Cara Mengirim Undangan ke Tamu](#-cara-mengirim-undangan-ke-tamu)
-8. [Tentang Musik Latar](#-tentang-musik-latar)
-9. [Menyimpan Ucapan Tamu ke Google Sheets (Opsional)](#-menyimpan-ucapan-tamu-ke-google-sheets-opsional)
-10. [Pertanyaan yang Sering Diajukan](#-pertanyaan-yang-sering-diajukan)
-11. [Kredit](#-kredit)
+3. [Struktur Proyek](#-struktur-proyek)
+4. [Cara Menampilkan Website Online](#-cara-menampilkan-website-online)
+5. [Cara Mengubah Data Undangan](#%EF%B8%8F-cara-mengubah-data-undangan)
+6. [Cara Mengirim Undangan ke Tamu](#-cara-mengirim-undangan-ke-tamu)
+7. [Tentang Musik Latar](#-tentang-musik-latar)
+8. [Menyimpan Ucapan Tamu ke Google Sheets (Opsional)](#-menyimpan-ucapan-tamu-ke-google-sheets-opsional)
+9. [Pertanyaan yang Sering Diajukan](#-pertanyaan-yang-sering-diajukan)
+10. [Kredit](#-kredit)
 
 ---
 
@@ -45,49 +44,39 @@ di-online-kan **gratis** lewat Vercel — tanpa perlu mengerti coding sama sekal
 
 | Detail | Informasi |
 |---|---|
-| Mempelai Wanita | Dian Ayu Puspa Sari (Pekanbaru, 10 September 2005) |
-| Mempelai Pria | Iqbal Pradana (3 Mei 1997) |
-| Hari Pernikahan | **Ahad, 10 Januari 2027** |
-| Lokasi | Kel. Air Putih, Tuah Madani, Kota Pekanbaru, Riau (Plus Code `F9M2+C8`) |
-| Tema Desain | Dusty rose 🌸 + emas ✨ + ornamen Islami, gunungan Jawa & songket Minang |
+| Mempelai Wanita | Deti Srifatimah |
+| Mempelai Pria | Sahrul Gunawan |
+| Hari Pernikahan | **Kamis, 24 Desember 2026** |
+| Akad Nikah | Pukul 08.00 – 10.00 WIB |
+| Resepsi | Pukul 11.00 – 14.00 WIB |
+| Lokasi | Rumah Mempelai Wanita — Kp. Cijambu, Desa Cikawung, Kec. Pancatengah, Kab. Tasikmalaya, Jawa Barat 46194 |
+| Titik Peta | 7°40'24.7"S · 108°17'50.6"E |
+| Tema Desain | Dusty rose 🌸 + emas ✨ + ornamen Islami, gunungan & kawung Jawa |
 
 ## ✨ Fitur Utama
 
 | Fitur | Penjelasan Singkat |
 |---|---|
 | 💌 **Nama tamu otomatis** | Link yang dikirim ke tiap tamu menampilkan nama tamu itu, contoh: `undangan.com/?to=Budi` → sampul tertulis "Kepada Yth. … Budi" |
-| 🎵 **Musik otomatis** | Lagu *Mahalini x Nuca — Janji Kita* berputar saat undangan dibuka, lengkap dengan tombol putar/jeda melayang |
-| ⏳ **Hitung mundur** | Penghitung hari/jam/menit/detik menuju hari pernikahan, berjalan langsung |
+| 🎵 **Musik otomatis** | Musik latar dari file `music/Musik.mp3`, diputar saat undangan dibuka, lengkap dengan tombol putar/jeda melayang |
+| ⏳ **Hitung mundur** | Penghitung hari/jam/menit/detik menuju akad, berjalan langsung |
 | 🌸 **Animasi halus** | Setiap bagian muncul perlahan saat digulir + kelopak bunga berjatuhan |
-| 🗺️ **Lokasi & peta** | Alamat lengkap, peta Google Maps tersemat, tombol *Buka Google Maps*, dan tombol simpan ke Google Calendar |
-| 📝 **RSVP & ucapan** | Tamu mengisi kehadiran dan doa; ucapan langsung tampil di halaman |
-| 💳 **Amplop digital** | Kartu QRIS (bisa diperbesar untuk dipindai), rekening bank / e-wallet / alamat kirim kado dengan tombol **salin nomor** |
+| 🗺️ **Lokasi & peta** | Alamat, peta Google Maps tersemat, tombol *Buka Google Maps*, dan tombol simpan ke Google Calendar |
+| 📝 **RSVP & ucapan** | Tamu mengisi kehadiran dan doa; ucapan tersimpan di perangkat tamu (bisa juga dikirim ke Google Sheets) |
+| 💳 **Amplop digital** | 2 kartu QRIS (masing-masing bisa diperbesar & diunduh), 2 rekening bank, 2 e-wallet, dan alamat kirim kado — semua dengan tombol **salin** |
 | 📱 **Menu navigasi** | Dock melayang di bawah layar untuk lompat antar-bagian |
-
-## 🖼️ Pratinjau Tampilan
-
-Berikut tampilan asli website (diuji di layar HP 390×844):
-
-| Sampul + nama tamu | Hitung mundur | Profil mempelai |
-|:---:|:---:|:---:|
-| <img src="docs/screenshots/01-cover.png" width="220" alt="Sampul undangan"> | <img src="docs/screenshots/02-hitung-mundur.png" width="220" alt="Hitung mundur"> | <img src="docs/screenshots/03-mempelai.png" width="220" alt="Profil mempelai"> |
-
-| Detail acara | Amplop digital |
-|:---:|:---:|
-| <img src="docs/screenshots/04-acara.png" width="220" alt="Detail acara"> | <img src="docs/screenshots/07-amplop.png" width="220" alt="Amplop digital"> |
-
-> Semua tangkapan layar ada di folder [`docs/screenshots/`](docs/screenshots/).
 
 ## 📁 Struktur Proyek
 
 ```
-undangan-dian-iqbal/
+undang-sahrul-dan-deti/
 ├── index.html      ← Seluruh isi halaman (teks, foto, section)
 ├── style.css       ← Desain tampilan (warna, font, animasi)
-├── script.js       ← Logika interaktif + DATA yang sering diedit
+├── script.js       ← Logika interaktif + DATA yang sering diedit (CONFIG)
 ├── vercel.json     ← Pengaturan link nama tamu (site.com/NamaTamu)
 ├── favicon.svg     ← Ikon kecil di tab browser
-├── docs/           ← Tangkapan layar untuk dokumentasi ini
+├── img/            ← Foto sampul, kedua mempelai, dan poster QRIS
+├── music/          ← Musik latar (Musik.mp3)
 └── README.md       ← File panduan yang sedang Anda baca
 ```
 
@@ -101,18 +90,18 @@ undangan-dian-iqbal/
 1. Buka **[vercel.com/new](https://vercel.com/new)** lalu login (bisa dengan akun GitHub/Email).
 2. Seret (**drag & drop**) seluruh folder proyek ini ke area bertuliskan *deploy*.
 3. Tunggu ±30 detik sampai muncul tulisan **Congratulations**.
-4. Selesai! Link website Anda contohnya: `https://undangan-dian-iqbal.vercel.app`
+4. Selesai! Link website Anda contohnya: `https://undang-sahrul-dan-deti.vercel.app`
 
 ### Cara 2 — Lewat GitHub + Vercel (bisa update otomatis)
 
 Cocok jika website sudah ada di GitHub (seperti repo ini):
 
 1. Buka **[vercel.com/new](https://vercel.com/new)**.
-2. Klik **Import Git Repository** → pilih repo `undangan-dian-iqbal`.
+2. Klik **Import Git Repository** → pilih repo `undang-sahrul-dan-deti`.
 3. Biarkan semua pengaturan apa adanya → klik **Deploy**.
 4. Selesai. **Bonus:** setiap kali file di GitHub diubah, website otomatis ikut ter-update.
 
-> 🌐 **Ingin domain sendiri?** Misal `undangan.dianiqbal.com` — atur di
+> 🌐 **Ingin domain sendiri?** Misal `undangan.sahruldeti.com` — atur di
 > *Project → Settings → Domains* di dashboard Vercel (domain berbayar, sekitar ±150 ribu/tahun).
 
 ## ✏️ Cara Mengubah Data Undangan
@@ -122,17 +111,19 @@ Buka file terkait dengan editor teks apa pun (Notepad pun bisa, tapi disarankan
 
 | Yang Ingin Diubah | File | Petunjuk |
 |---|---|---|
-| 🖼️ **Foto QRIS** | `img/qris.png` | Ganti file ini dengan poster QRIS Anda (nama file & lokasi sama), lalu sesuaikan `CONFIG.qris.holder` di `script.js` |
-| 🔢 **Nomor rekening & e-wallet** | `script.js` | Bagian `CONFIG` paling atas — ganti angka contoh `1234567890` & `0812-xxxx-xxxx` |
+| 🖼️ **Poster QRIS** | `img/Qris Sahrul.png` & `img/Qris Deti.png` | Ganti filenya (nama & lokasi sama), lalu sesuaikan `CONFIG.qris` (array) di `script.js` |
+| 🔢 **Rekening bank & e-wallet** | `script.js` | Bagian `CONFIG.bankAccounts` dan `CONFIG.ewallets` |
 | 🏠 **Alamat kirim kado** | `script.js` | Bagian `CONFIG.giftAddress` |
-| 🕐 **Jam akad & resepsi** | `index.html` | Cari `Pukul 08.00` lalu ubah |
-| 📝 **Nama & biodata mempelai** | `index.html` | Cari nama `Dian` / `Iqbal` |
-| 🖼️ **Foto sampul & mempelai** | folder `img/` | Ganti `foto utama.png`, `Pengantin Pria.png`, `Pengantin wanita.png` dengan foto Anda (nama file & lokasi sama), atau ubah `src` di `index.html` |
-| 🎵 **Lagu** | `script.js` | `CONFIG.youtubeVideoId` — isi kode 11 karakter dari link YouTube (contoh: `youtube.com/watch?v=`**`In8kDy_WU4s`**) |
+| 🕐 **Jam akad & resepsi** | `index.html` | Cari `Pukul 08.00` dan `Pukul 11.00` |
+| 📅 **Tanggal countdown** | `script.js` | `CONFIG.weddingDateISO` (format ISO + offset `+07:00`) |
+| 📝 **Nama & biodata mempelai** | `index.html` | Cari nama `Sahrul` / `Deti` |
+| 🖼️ **Foto sampul & mempelai** | folder `img/` | Ganti `foto utama.png`, `Pengantin Pria.png`, `Pengantin wanita.png` (nama & lokasi sama), atau ubah `src` di `index.html` |
+| 🎵 **Lagu** | `music/Musik.mp3` | Ganti file MP3-nya (nama & lokasi sama), atau ubah `CONFIG.musicSrc` |
+| 🗺️ **Peta & tombol Maps** | `index.html` | Cari bagian `map-card` — ganti `iframe` (embed) dan link `google.com/maps?q=...` |
 | 🎨 **Warna tema** | `style.css` | Bagian `:root` paling atas (`--rose-500`, `--gold-500`, dst.) |
 
-> ⚠️ **Penting sebelum disebar:** nomor rekening, nomor e-wallet, dan alamat kado masih
-> **data contoh** — wajib diganti dengan data asli terlebih dahulu!
+> ⚠️ **Penting sebelum disebar:** pastikan nomor rekening, nomor e-wallet, dan alamat kado sudah
+> benar-benar milik mempelai. Nomor yang salah tidak bisa ditarik kembali setelah tamu mentransfer.
 
 ## 💌 Cara Mengirim Undangan ke Tamu
 
@@ -140,21 +131,22 @@ Tinggal tambahkan nama tamu di belakang link. Dua format sama hasilnya:
 
 | Format | Contoh |
 |---|---|
-| **Dengan `?to=`** *(disarankan, paling aman)* | `https://site-anda.vercel.app/?to=Budi%20Santoso` |
-| **Dengan garis miring** | `https://site-anda.vercel.app/Budi-Santoso` |
+| **Dengan `?to=`** *(disarankan, paling aman)* | `https://undang-sahrul-dan-deti.vercel.app/?to=Budi%20Santoso` |
+| **Dengan garis miring** | `https://undang-sahrul-dan-deti.vercel.app/Budi-Santoso` |
 
 Keterangan ringkas:
 
 - Spasi ditulis `%20` (format 1) atau gunakan tanda hubung `-` (format 2) — keduanya otomatis
   tampil sebagai spasi di undangan.
+- Gunakan **satu link per tamu** agar nama di sampul benar.
 - Contoh untuk WhatsApp:
-  `Kepada Yth. Bapak Budi, mohon kesediaan hadir pada pernikahan kami 🌸 https://site-anda.vercel.app/?to=Bapak%20Budi`
+  `Kepada Yth. Bapak Budi, mohon kesediaan hadir pada pernikahan kami 🌸 https://undang-sahrul-dan-deti.vercel.app/?to=Bapak%20Budi`
 - Jika link dibuka **tanpa** nama, sampul menampilkan tulisan "Tamu Undangan".
 
 ## 🎵 Tentang Musik Latar
 
-Lagu diputar langsung dari **YouTube** (lagu *Mahalini x Nuca — Janji Kita*) memakai pemutar
-tersembunyi, sehingga tidak perlu file MP3 dan tidak memperbesar ukuran website.
+Musik diputar dari **file MP3 lokal** (`music/Musik.mp3`) memakai elemen `<audio>` — tidak perlu
+internet tambahan dan tidak bergantung pada YouTube.
 
 Catatan kecil: sebagian HP (terutama iPhone) membatasi bunyi otomatis — karena itu musik sengaja
 dimulai tepat saat tamu **menekan tombol "Buka Undangan"** (tindakan menekan tombol dianggap
@@ -220,16 +212,15 @@ angka aman digunakan.
   [Great Vibes](https://fonts.google.com/specimen/Great+Vibes),
   [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans),
   [Amiri](https://fonts.google.com/specimen/Amiri) via Google Fonts.
-- **Musik** — *Janji Kita* — Mahalini x Nuca (dimutar via YouTube).
-- **Foto** — bersumber dari [Pinterest](https://pinterest.com) untuk keperluan demonstrasi;
-  seluruh hak milik pemilik masing-masing. Silakan ganti dengan foto Anda sendiri.
-- **Ikon & ornamen** — SVG buatan sendiri: gunungan (Jawa), motif songket (Minang), batik kawung.
+- **Musik** — *Janji Kita* — Mahalini x Nuca (file MP3 lokal di folder `music/`).
+- **Foto** — dokumentasi mempelai; silakan ganti dengan foto pilihan Anda sendiri.
+- **Ikon & ornamen** — SVG buatan sendiri: gunungan, motif tenun, dan batik kawung.
 
 ---
 
 <div align="center">
 
-**Dian ❤️ Iqbal** — 10 . 01 . 2027
+**Sahrul ❤️ Deti** — 24 . 12 . 2026
 
 *Undangan ini dibuat dengan penuh cinta dan doa.* 🤍
 
