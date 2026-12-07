@@ -35,7 +35,7 @@ const CONFIG = {
   // Alamat pengiriman kado fisik
   giftAddress: {
     receiver: "Deti Srifatimah",
-    phone: "082117092499",
+    phone: "082116897358",
     address: "Kp. Cijambu, Desa Cikawung, Kec. Pancatengah, Kab. Tasikmalaya, Jawa Barat, RT 20/RW 05, 46194",
   },
   // OPSIONAL: URL Web App Google Apps Script untuk mencatat RSVP ke Google Sheets.
